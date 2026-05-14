@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página principal</title>
+    <link rel="icon" type="image/png" href="iniciarcamara/L3.webp">
+    <style>
+    body {
+        background-image: url('panelsolar.jpg');
+        background-size: cover;
+        background-position: under;
+        font-family: Arial, sans-serif;
+        background-color: #ffffff;
+        text-align: center;
+        margin: 0;
+    }
+
+    .header {
+        background-image: url('solarvatio.jpeg');
+        background-size: cover;
+        background-position: center;
+        text-align: center;
+        padding: 70px;
+        color: rgb(97, 42, 42);
+    }
+
+    .welcome-message {
+        background: linear-gradient(135deg, #28b131 0%, #1e8e28 100%);
+        color: #fff;
+        padding: 18px 24px;
+        margin: 10px 20px 10px;
+        border-radius: 12px;
+        font-size: 1.1em;
+        font-weight: 600;
+        box-shadow: 0 6px 20px rgba(40, 177, 49, 0.25);
+        animation: welcomeSlide 0.6s ease;
+    }
+
+    .welcome-message .welcome-sub {
+        font-weight: 300;
+        font-size: 0.9em;
+        margin-top: 4px;
+        opacity: 0.9;
+    }
+
+    @keyframes welcomeSlide {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .search-container {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        margin: 20px 0;
+        padding: 0 10px;
+        gap: 8px;
+    }
+
+    .add-btn {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 50%;
+        background-color: #28b131;
+        color: white;
+        font-size: 28px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 14px rgba(40, 177, 49, 0.35);
+        transition: all 0.3s ease;
+        line-height: 1;
+        padding: 0;
+    }
+
+    .add-btn:hover {
+        background-color: #218a27;
+        transform: scale(1.12);
+        color: white;
+    }
+
+    .search-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 999px;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    #searchInput {
+        min-width: 220px;
+        width: 100%;
+        max-width: 380px;
+        padding: 12px 16px;
+        border: 1px solid #ccc;
+        border-radius: 999px;
+        font-size: 16px;
+        outline: none;
+    }
+
+    #searchInput:focus {
+        border-color: #28b131;
+        box-shadow: 0 0 0 4px rgba(40, 177, 49, 0.12);
+    }
+
+    #scanBtn {
+        padding: 12px 18px;
+        border: none;
+        border-radius: 999px;
+        background-color: #28b131;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    #scanBtn:hover {
+        background-color: #218a27;
+        transform: none;
+    }
+
+    .button-container {
+        margin: 20px;
+    }
+
+    button {
+        padding: 10px 15px;
+        margin: 10px;
+        background-color: #ffffff;
+        color: rgb(0, 0, 0);
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #28b131;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    /* ===== Tabla ===== */
+    .table-wrapper {
+        width: 95%;
+        margin: 10px auto 30px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 6px;
+        min-width: 700px;
+    }
+
+    .table th, .table td {
+        padding: 10px 8px;
+        text-align: center;
+    }
+
+    .table th {
+        background-color: #81858a;
+        color: rgb(255, 255, 255);
+        font-size: 0.88em;
+        position: sticky;
+        top: 0;
+    }
+
+    .table th:first-child { border-radius: 10px 0 0 10px; }
+    .table th:last-child { border-radius: 0 10px 10px 0; }
+
+    .table td {
+        background-color: #3dd2f4;
+        color: rgb(0, 0, 0);
+        font-size: 0.85em;
+    }
+
+    .table td:first-child { border-radius: 10px 0 0 10px; }
+    .table td:last-child { border-radius: 0 10px 10px 0; }
+
+    /* ===== Botones de acción por fila ===== */
+    .row-actions {
+        display: flex;
+        gap: 4px;
+        justify-content: center;
+        flex-wrap: nowrap;
+    }
+
+    .row-action-btn {
+        padding: 5px 8px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.78em;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .row-action-btn:hover {
+        transform: scale(1.08);
+        color: #fff;
+    }
+
+    .row-action-btn.edit-action {
+        background-color: #ffc107;
+        color: #000;
+    }
+    .row-action-btn.edit-action:hover {
+        background-color: #e6a800;
+    }
+
+    .row-action-btn.add-stock-action {
+        background-color: #28b131;
+        color: #fff;
+    }
+    .row-action-btn.add-stock-action:hover {
+        background-color: #218a27;
+    }
+
+    .row-action-btn.remove-stock-action {
+        background-color: #ff6b6b;
+        color: #fff;
+    }
+    .row-action-btn.remove-stock-action:hover {
+        background-color: #e55555;
+    }
+
+    /* ===== Modales ===== */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 100;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .modal-content {
+        background-color: #fefefe;
+        margin: 5% auto;
+        padding: 30px;
+        border: 2px solid #28b131;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 460px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+        from { transform: translateY(-50px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+
+    .close:hover, .close:focus {
+        color: #000;
+    }
+
+    .modal-content h2 {
+        color: #28b131;
+        margin-top: 0;
+        margin-bottom: 6px;
+        font-size: 1.3em;
+    }
+
+    .stock-item-label {
+        background: #e8f5e9;
+        border: 1px solid #a5d6a7;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-weight: 600;
+        color: #1b5e20;
+        text-align: left;
+        font-size: 0.95em;
+    }
+
+    /* ===== Formularios ===== */
+    #addMaterialForm, #stockForm, #editForm {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    #addMaterialForm input, #addMaterialForm select,
+    #stockForm input, #stockForm textarea,
+    #editForm input, #editForm select {
+        padding: 11px;
+        border: 2px solid #3dd2f4;
+        border-radius: 8px;
+        font-size: 15px;
+        font-family: Arial, sans-serif;
+    }
+
+    #addMaterialForm input:focus, #addMaterialForm select:focus,
+    #stockForm input:focus, #stockForm textarea:focus,
+    #editForm input:focus, #editForm select:focus {
+        outline: none;
+        border-color: #28b131;
+        box-shadow: 0 0 5px rgba(40, 177, 49, 0.3);
+    }
+
+    .submit-btn {
+        padding: 12px 20px;
+        background-color: #28b131;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1em;
+        transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        background-color: #218a27;
+        transform: scale(1.05);
+    }
+
+    /* ===== Mensaje sin resultados ===== */
+    .no-results {
+        text-align: center;
+        color: #666;
+        padding: 20px;
+        font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+        .search-bar { flex-wrap: wrap; justify-content: center; }
+        #searchInput { min-width: 160px; max-width: 260px; }
+        .table { font-size: 0.8em; }
+        .row-action-btn { padding: 4px 6px; font-size: 0.72em; }
+    }
+    </style>
+</head>
+<body>
+
+    <div class="header"></div>
+
+    <div class="button-container">
+        <button id="showTable1">Inventario: Materia Prima</button>
+        <button id="showTable2">Inventario: Modulos</button>
+        <button id="showTable3">Inventario: Movimientos</button>
+    </div>
+
+    <div class="welcome-message" id="welcomeMessage">
+        ¡Bienvenido!
+        <div class="welcome-sub">Selecciona una opción para continuar</div>
+    </div>
+
+    <div class="search-container" id="searchContainer">
+        <button id="addBtn" class="add-btn" title="Agregar nuevo material o módulo">+</button>
+        <div class="search-bar">
+            <input id="searchInput" type="search" placeholder="Buscar en la tabla..." aria-label="Buscar" />
+            <button id="scanBtn" type="button" aria-label="Escanear código">Escanear</button>
+        </div>
+    </div>
+
+    <div id="tableContainer"></div>
+
+    <!-- Modal AGREGAR -->
+    <div id="addMaterialModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="addModalTitle">Agregar Nuevo Material</h2>
+            <form id="addMaterialForm">
+                <input type="text" id="materialCodigo" placeholder="Código" required>
+                <input type="text" id="materialDescripcion" placeholder="Descripción" required>
+                <input type="text" id="materialUnidadMedida" placeholder="Unidad de Medida / Tipo" required>
+                <input type="number" id="materialStock" placeholder="Stock / Cantidad" required>
+                <input type="text" id="addResponsable" placeholder="Responsable (tu nombre)" required>
+                <button type="submit" class="submit-btn">Agregar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal EDITAR -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="editModalTitle">Editar Material</h2>
+            <form id="editForm">
+                <input type="text" id="editCodigo" placeholder="Código" required>
+                <input type="text" id="editDescripcion" placeholder="Descripción" required>
+                <input type="text" id="editUnidadMedida" placeholder="Unidad de Medida / Tipo" required>
+                <input type="number" id="editStock" placeholder="Stock / Cantidad" required>
+                <input type="text" id="editResponsable" placeholder="Responsable (tu nombre)" required>
+                <button type="submit" class="submit-btn">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal STOCK -->
+    <div id="stockModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="stockModalTitle">Gestionar Stock</h2>
+            <form id="stockForm">
+                <div id="stockItemLabel" class="stock-item-label">Material seleccionado</div>
+                <input type="number" id="cantidadStock" placeholder="Cantidad" min="1" required>
+                <textarea id="descripcionMovimiento" placeholder="Descripción del movimiento (opcional)" rows="3"></textarea>
+                <input type="text" id="stockResponsable" placeholder="Responsable (tu nombre)" required>
+                <button type="submit" class="submit-btn">Confirmar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* ===== Referencias DOM ===== */
+        const tableContainer = document.getElementById('tableContainer');
+        const showTable1 = document.getElementById('showTable1');
+        const showTable2 = document.getElementById('showTable2');
+        const showTable3 = document.getElementById('showTable3');
+        const searchInput = document.getElementById('searchInput');
+        const scanBtn = document.getElementById('scanBtn');
+        const searchContainer = document.getElementById('searchContainer');
+        const addBtn = document.getElementById('addBtn');
+        const addMaterialModal = document.getElementById('addMaterialModal');
+        const editModal = document.getElementById('editModal');
+        const stockModal = document.getElementById('stockModal');
+        const addMaterialForm = document.getElementById('addMaterialForm');
+        const editForm = document.getElementById('editForm');
+        const stockForm = document.getElementById('stockForm');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+
+        /* ===== Datos ampliados ===== */
+        let materiaPrima = [
+            { Codigo: 'BB-4MM', Descripcion: 'Busbar 4*0.4mm', 'U. Medida': 'Metro', Stock: '5151' },
+            { Codigo: 'BB-6MM', Descripcion: 'Busbar 6*0.35mm', 'U. Medida': 'Metro', Stock: '1588' },
+            { Codigo: 'CABLE-4MM-R', Descripcion: 'Cable Solar PV 4mm Rojo', 'U. Medida': 'Metro', Stock: '3200' },
+            { Codigo: 'CABLE-6MM-N', Descripcion: 'Cable Solar PV 6mm Negro', 'U. Medida': 'Metro', Stock: '2800' },
+            { Codigo: 'CON-MC4', Descripcion: 'Conector MC4 Macho/Hembra', 'U. Medida': 'Par', Stock: '15000' },
+            { Codigo: 'ESTR-AL', Descripcion: 'Perfil Aluminio Montaje Techo', 'U. Medida': 'Tramo', Stock: '450' },
+            { Codigo: 'TORN-KIT', Descripcion: 'Kit Tornilleria Acero Inox', 'U. Medida': 'Kit', Stock: '800' },
+            { Codigo: 'CINTA-D', Descripcion: 'Cinta Double Face Estructural', 'U. Medida': 'Rollo', Stock: '120' },
+            { Codigo: 'TUERCA-T', Descripcion: 'Tuerca Tensora Acero', 'U. Medida': 'Pieza', Stock: '3500' },
+            { Codigo: 'TIERRA-VA', Descripcion: 'Varilla Tierra Fisica Cobreada', 'U. Medida': 'Pieza', Stock: '95' }
+        ];
+
+        let modulos = [
+            { 'ID de Inventario': 'SV-001', Descipcion: 'MODULO SOLAR FOTOVOLTAICO SV-250-MONO-6-60UL', Tipo: 'MONOFACIAL (ENMARCADO)', Cantidad: '0' },
+            { 'ID de Inventario': 'SV-002', Descipcion: 'MODULO SOLAR FOTOVOLTAICO SV-310-MONO-6-60UL', Tipo: 'MONOFACIAL (ENMARCADO)', Cantidad: '80' },
+            { 'ID de Inventario': 'SV-003', Descipcion: 'MODULO SOLAR FOTOVOLTAICO SV-400-BIF-72UL', Tipo: 'BIFACIAL (ENMARCADO)', Cantidad: '120' },
+            { 'ID de Inventario': 'SV-004', Descipcion: 'MODULO SOLAR FOTOVOLTAICO SV-550-MONO-78UL', Tipo: 'MONOFACIAL (ENMARCADO)', Cantidad: '65' },
+            { 'ID de Inventario': 'INV-001', Descipcion: 'MICROINVERSOR MI-2000-240', Tipo: 'MICROINVERSOR', Cantidad: '30' },
+            { 'ID de Inventario': 'INV-002', Descipcion: 'INVERSOR CARGADOR IC-5000-48', Tipo: 'INVERSOR CARGADOR', Cantidad: '15' },
+            { 'ID de Inventario': 'BAT-001', Descipcion: 'BATERIA LITIO 48V 100AH', Tipo: 'BATERIA', Cantidad: '25' },
+            { 'ID de Inventario': 'STR-001', Descipcion: 'STRING BOX 4Entradas 1Salida', Tipo: 'CAJA DE CONEXION', Cantidad: '40' }
+        ];
+
+        let movimientos = [
+            { 'ID de Movimiento': 'MV-001', 'Material/Modulo': 'BB-4MM - Busbar 4*0.4mm', Descripcion: 'Abastecimiento Mensual', Origen: 'Entrada', Cantidad: '12', Responsable: 'Abel', Fecha: '2026-05-11' },
+            { 'ID de Movimiento': 'MV-002', 'Material/Modulo': 'SV-002 - MODULO SOLAR FOTOVOLTAICO SV-310-MONO-6-60UL', Descripcion: 'Venta Tuxtla', Origen: 'Salida', Cantidad: '5', Responsable: 'Abel', Fecha: '2026-05-10' }
+        ];
+
+        let currentTable = null;
+        let lastResponsable = '';
+        let editingIndex = -1;
+        let stockRowIndex = -1;
+        let stockAction = 'add';
+
+        /* ===== Utilidades ===== */
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function generateId(prefix) {
+            const timestamp = Date.now().toString().slice(-4);
+            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            return `${prefix}-${timestamp}${random}`;
+        }
+
+        function getItemName(tableType, index) {
+            if (tableType === 'materiaPrima') {
+                const m = materiaPrima[index];
+                return m ? `${m.Codigo} - ${m.Descripcion}` : '';
+            } else if (tableType === 'modulos') {
+                const m = modulos[index];
+                return m ? `${m['ID de Inventario']} - ${m.Descipcion}` : '';
+            }
+            return '';
+        }
+
+        function hideWelcome() {
+            if (welcomeMessage && welcomeMessage.style.display !== 'none') {
+                welcomeMessage.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                welcomeMessage.style.opacity = '0';
+                welcomeMessage.style.transform = 'translateY(-10px)';
+                setTimeout(() => { welcomeMessage.style.display = 'none'; }, 400);
+            }
+        }
+
+        /* ===== Filtro de búsqueda en tiempo real ===== */
+        function applySearchFilter() {
+            const query = searchInput.value.trim().toLowerCase();
+
+            if (currentTable === 'materiaPrima') {
+                const filtered = query
+                    ? materiaPrima.filter(row => Object.values(row).join(' ').toLowerCase().includes(query))
+                    : materiaPrima;
+
+                /* Mapear para conservar el índice original (necesario para los botones de acción) */
+                const mapped = filtered.map(row => ({
+                    ...row,
+                    _originalIndex: materiaPrima.indexOf(row)
+                }));
+
+                renderTable('Inventario: Materia Prima', ['Codigo', 'Descripcion', 'U. Medida', 'Stock'], mapped, 'materiaPrima');
+
+            } else if (currentTable === 'modulos') {
+                const filtered = query
+                    ? modulos.filter(row => Object.values(row).join(' ').toLowerCase().includes(query))
+                    : modulos;
+
+                const mapped = filtered.map(row => ({
+                    ...row,
+                    _originalIndex: modulos.indexOf(row)
+                }));
+
+                renderTable('Inventario: Modulos', ['ID de Inventario', 'Descipcion', 'Tipo', 'Cantidad'], mapped, 'modulos');
+
+            } else if (currentTable === 'movimientos') {
+                const filtered = query
+                    ? movimientos.filter(row => Object.values(row).join(' ').toLowerCase().includes(query))
+                    : movimientos;
+
+                renderTable('Inventario: Movimientos', ['ID de Movimiento', 'Material/Modulo', 'Descripcion', 'Origen', 'Cantidad', 'Responsable', 'Fecha'], filtered, 'movimientos');
+            }
+        }
+
+        /* ===== Renderizar tabla ===== */
+        function renderTable(title, columns, rows, tableType) {
+            if (!rows || rows.length === 0) {
+                tableContainer.innerHTML = `
+                    <h2 style="color: #000; margin: 20px 0 10px;">${title}</h2>
+                    <p class="no-results">No se encontraron coincidencias para "${escapeHtml(searchInput.value)}"</p>
+                `;
+                return;
+            }
+
+            const isMovimientos = tableType === 'movimientos';
+            const headerCells = columns.map(c => `<th>${c}</th>`).join('') + (isMovimientos ? '' : '<th>Acciones</th>');
+
+            const bodyRows = rows.map(row => {
+                /* _originalIndex viene del filtro, si no existe es -1 (no debería pasar) */
+                const originalIndex = row._originalIndex !== undefined ? row._originalIndex : -1;
+                const cells = columns.map(c => `<td>${escapeHtml(row[c] || '')}</td>`).join('');
+
+                if (isMovimientos) {
+                    return `<tr>${cells}</tr>`;
+                }
+
+                const actions = `
+                    <td>
+                        <div class="row-actions">
+                            <button class="row-action-btn edit-action" data-table="${tableType}" data-index="${originalIndex}" title="Editar">&#9998;</button>
+                            <button class="row-action-btn add-stock-action" data-table="${tableType}" data-index="${originalIndex}" title="Agregar stock">+S</button>
+                            <button class="row-action-btn remove-stock-action" data-table="${tableType}" data-index="${originalIndex}" title="Quitar stock">-S</button>
+                        </div>
+                    </td>
+                `;
+                return `<tr>${cells}${actions}</tr>`;
+            }).join('');
+
+            tableContainer.innerHTML = `
+                <h2 style="color: #000; margin: 20px 0 10px;">${title}</h2>
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead><tr>${headerCells}</tr></thead>
+                        <tbody>${bodyRows}</tbody>
+                    </table>
+                </div>
+            `;
+
+            if (!isMovimientos) {
+                document.querySelectorAll('.row-action-btn').forEach(btn => {
+                    btn.addEventListener('click', handleRowAction);
+                });
+            }
+        }
+
+        /* ===== Acciones por fila ===== */
+        function handleRowAction(e) {
+            const tableType = e.target.dataset.table;
+            const index = parseInt(e.target.dataset.index);
+
+            if (e.target.classList.contains('edit-action')) {
+                openEditModal(tableType, index);
+            } else if (e.target.classList.contains('add-stock-action')) {
+                openStockModal(tableType, index, 'add');
+            } else if (e.target.classList.contains('remove-stock-action')) {
+                openStockModal(tableType, index, 'remove');
+            }
+        }
+
+        /* ===== Mostrar tablas ===== */
+        function showTable1Handler() {
+            currentTable = 'materiaPrima';
+            hideWelcome();
+            searchInput.value = '';
+            searchContainer.style.display = 'flex';
+            addBtn.title = 'Agregar nueva materia prima';
+            document.getElementById('addModalTitle').textContent = 'Agregar Nueva Materia Prima';
+            applySearchFilter();
+        }
+
+        function showTable2Handler() {
+            currentTable = 'modulos';
+            hideWelcome();
+            searchInput.value = '';
+            searchContainer.style.display = 'flex';
+            addBtn.title = 'Agregar nuevo módulo';
+            document.getElementById('addModalTitle').textContent = 'Agregar Nuevo Modulo';
+            applySearchFilter();
+        }
+
+        function showTable3Handler() {
+            currentTable = 'movimientos';
+            hideWelcome();
+            searchInput.value = '';
+            searchContainer.style.display = 'none';
+            applySearchFilter();
+        }
+
+        /* ===== Búsqueda en tiempo real ===== */
+        searchInput.addEventListener('input', () => {
+            applySearchFilter();
+        });
+
+        /* ===== Botón + ===== */
+        addBtn.addEventListener('click', () => {
+            addMaterialForm.reset();
+            document.getElementById('addResponsable').value = lastResponsable;
+            addMaterialModal.style.display = 'block';
+        });
+
+        /* ===== Submit: agregar ===== */
+        addMaterialForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const codigo = document.getElementById('materialCodigo').value.trim();
+            const descripcion = document.getElementById('materialDescripcion').value.trim();
+            const unidadMedida = document.getElementById('materialUnidadMedida').value.trim();
+            const stock = document.getElementById('materialStock').value;
+            const responsable = document.getElementById('addResponsable').value.trim();
+
+            lastResponsable = responsable;
+            let itemName = '';
+
+            if (currentTable === 'materiaPrima') {
+                materiaPrima.push({ Codigo: codigo, Descripcion: descripcion, 'U. Medida': unidadMedida, Stock: stock });
+                itemName = `${codigo} - ${descripcion}`;
+            } else if (currentTable === 'modulos') {
+                modulos.push({ 'ID de Inventario': codigo, Descipcion: descripcion, Tipo: unidadMedida, Cantidad: stock });
+                itemName = `${codigo} - ${descripcion}`;
+            }
+
+            movimientos.push({
+                'ID de Movimiento': generateId('MV'),
+                'Material/Modulo': itemName,
+                Descripcion: 'Alta de nuevo registro',
+                Origen: 'Entrada',
+                Cantidad: stock,
+                Responsable: responsable,
+                Fecha: new Date().toISOString().split('T')[0]
+            });
+
+            alert('Agregado exitosamente');
+            addMaterialModal.style.display = 'none';
+            searchInput.value = ''; // Limpiar búsqueda para ver la tabla completa con el nuevo item
+            applySearchFilter();
+        });
+
+        /* ===== Editar ===== */
+        function openEditModal(tableType, index) {
+            editingIndex = index;
+            editForm.reset();
+
+            if (tableType === 'materiaPrima') {
+                currentTable = 'materiaPrima';
+                const item = materiaPrima[index];
+                document.getElementById('editModalTitle').textContent = 'Editar Materia Prima';
+                document.getElementById('editCodigo').value = item.Codigo;
+                document.getElementById('editDescripcion').value = item.Descripcion;
+                document.getElementById('editUnidadMedida').value = item['U. Medida'];
+                document.getElementById('editStock').value = item.Stock;
+            } else if (tableType === 'modulos') {
+                currentTable = 'modulos';
+                const item = modulos[index];
+                document.getElementById('editModalTitle').textContent = 'Editar Modulo';
+                document.getElementById('editCodigo').value = item['ID de Inventario'];
+                document.getElementById('editDescripcion').value = item.Descipcion;
+                document.getElementById('editUnidadMedida').value = item.Tipo;
+                document.getElementById('editStock').value = item.Cantidad;
+            }
+
+            document.getElementById('editResponsable').value = lastResponsable;
+            editModal.style.display = 'block';
+        }
+
+        editForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const codigo = document.getElementById('editCodigo').value.trim();
+            const descripcion = document.getElementById('editDescripcion').value.trim();
+            const unidadMedida = document.getElementById('editUnidadMedida').value.trim();
+            const stock = document.getElementById('editStock').value;
+            const responsable = document.getElementById('editResponsable').value.trim();
+
+            lastResponsable = responsable;
+            let itemName = '';
+
+            if (currentTable === 'materiaPrima') {
+                materiaPrima[editingIndex].Codigo = codigo;
+                materiaPrima[editingIndex].Descripcion = descripcion;
+                materiaPrima[editingIndex]['U. Medida'] = unidadMedida;
+                materiaPrima[editingIndex].Stock = stock;
+                itemName = `${codigo} - ${descripcion}`;
+            } else if (currentTable === 'modulos') {
+                modulos[editingIndex]['ID de Inventario'] = codigo;
+                modulos[editingIndex].Descipcion = descripcion;
+                modulos[editingIndex].Tipo = unidadMedida;
+                modulos[editingIndex].Cantidad = stock;
+                itemName = `${codigo} - ${descripcion}`;
+            }
+
+            movimientos.push({
+                'ID de Movimiento': generateId('MV'),
+                'Material/Modulo': itemName,
+                Descripcion: 'Edición de registro',
+                Origen: 'Edición',
+                Cantidad: '0',
+                Responsable: responsable,
+                Fecha: new Date().toISOString().split('T')[0]
+            });
+
+            alert('Cambios guardados exitosamente');
+            editModal.style.display = 'none';
+            applySearchFilter(); // Refrescar manteniendo la búsqueda actual
+        });
+
+        /* ===== Stock ===== */
+        function openStockModal(tableType, index, action) {
+            stockRowIndex = index;
+            stockAction = action;
+            stockForm.reset();
+
+            if (tableType === 'materiaPrima') currentTable = 'materiaPrima';
+            else if (tableType === 'modulos') currentTable = 'modulos';
+
+            document.getElementById('stockItemLabel').textContent = getItemName(tableType, index);
+            document.getElementById('stockModalTitle').textContent = action === 'add' ? 'Agregar Stock' : 'Quitar Stock';
+            document.getElementById('stockResponsable').value = lastResponsable;
+            stockModal.dataset.action = action;
+            stockModal.style.display = 'block';
+        }
+
+        stockForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const cantidad = parseInt(document.getElementById('cantidadStock').value);
+            const descripcion = document.getElementById('descripcionMovimiento').value.trim();
+            const responsable = document.getElementById('stockResponsable').value.trim();
+            const action = stockModal.dataset.action;
+
+            lastResponsable = responsable;
+            let itemName = '';
+            let stockActual = 0;
+
+            if (currentTable === 'materiaPrima') {
+                const material = materiaPrima[stockRowIndex];
+                itemName = `${material.Codigo} - ${material.Descripcion}`;
+                stockActual = parseInt(material.Stock);
+                if (action === 'add') {
+                    material.Stock = (stockActual + cantidad).toString();
+                } else {
+                    if (stockActual < cantidad) { alert('No hay suficiente stock para retirar'); return; }
+                    material.Stock = (stockActual - cantidad).toString();
+                }
+            } else if (currentTable === 'modulos') {
+                const modulo = modulos[stockRowIndex];
+                itemName = `${modulo['ID de Inventario']} - ${modulo.Descipcion}`;
+                stockActual = parseInt(modulo.Cantidad);
+                if (action === 'add') {
+                    modulo.Cantidad = (stockActual + cantidad).toString();
+                } else {
+                    if (stockActual < cantidad) { alert('No hay suficiente cantidad para retirar'); return; }
+                    modulo.Cantidad = (stockActual - cantidad).toString();
+                }
+            }
+
+            const tipoMovimiento = action === 'add' ? 'Entrada' : 'Salida';
+
+            movimientos.push({
+                'ID de Movimiento': generateId('MV'),
+                'Material/Modulo': itemName,
+                Descripcion: descripcion || `${tipoMovimiento} de stock`,
+                Origen: tipoMovimiento,
+                Cantidad: cantidad.toString(),
+                Responsable: responsable,
+                Fecha: new Date().toISOString().split('T')[0]
+            });
+
+            alert(`Stock ${action === 'add' ? 'agregado' : 'retirado'} exitosamente`);
+            stockModal.style.display = 'none';
+            applySearchFilter(); // Refrescar
+        });
+
+        /* ===== Cerrar modales ===== */
+        document.querySelectorAll('.close').forEach(btn => {
+            btn.addEventListener('click', (e) => { e.target.closest('.modal').style.display = 'none'; });
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === addMaterialModal) addMaterialModal.style.display = 'none';
+            if (event.target === editModal) editModal.style.display = 'none';
+            if (event.target === stockModal) stockModal.style.display = 'none';
+        });
+
+        /* ===== Navegación ===== */
+        showTable1.addEventListener('click', showTable1Handler);
+        showTable2.addEventListener('click', showTable2Handler);
+        showTable3.addEventListener('click', showTable3Handler);
+
+        /* ===== Escanear ===== */
+        scanBtn.addEventListener('click', () => {
+            window.location.href = 'iniciarcamara/escaner.html?origen=index1';
+        });
+
+        /* ===== Integración del escáner ===== */
+        const urlParams = new URLSearchParams(window.location.search);
+        const returnedCode = urlParams.get('codigo');
+        if (returnedCode) {
+            /* Si viene del escáner, mostrar la tabla de materia prima por defecto y buscar */
+            showTable1Handler();
+            searchInput.value = returnedCode;
+            window.history.replaceState({}, document.title, window.location.pathname);
+            setTimeout(() => { applySearchFilter(); }, 200);
+        } else {
+            searchContainer.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
